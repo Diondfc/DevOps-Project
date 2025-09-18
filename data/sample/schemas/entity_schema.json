@@ -1,0 +1,160 @@
+{
+  "Person": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the person"
+      },
+      "name": {
+        "type": "string",
+        "description": "Full name of the person"
+      },
+      "age": {
+        "type": "integer",
+        "description": "Age of the person"
+      },
+      "email": {
+        "type": "string",
+        "format": "email",
+        "description": "Email address of the person"
+      },
+      "knows": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "List of person IDs that this person knows"
+      },
+      "worksFor": {
+        "type": "string",
+        "description": "Organization ID where this person works"
+      },
+      "hasSkill": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "List of technology IDs this person has skills in"
+      },
+      "livesIn": {
+        "type": "string",
+        "description": "Location ID where this person lives"
+      }
+    },
+    "required": ["id", "name"]
+  },
+  "Organization": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the organization"
+      },
+      "name": {
+        "type": "string",
+        "description": "Name of the organization"
+      },
+      "homepage": {
+        "type": "string",
+        "format": "uri",
+        "description": "Homepage URL of the organization"
+      },
+      "member": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "List of person IDs who are members of this organization"
+      },
+      "locatedIn": {
+        "type": "string",
+        "description": "Location ID where this organization is located"
+      }
+    },
+    "required": ["id", "name"]
+  },
+  "Project": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the project"
+      },
+      "name": {
+        "type": "string",
+        "description": "Name of the project"
+      },
+      "description": {
+        "type": "string",
+        "description": "Description of the project"
+      },
+      "status": {
+        "type": "string",
+        "enum": ["active", "completed", "cancelled", "planning"],
+        "description": "Current status of the project"
+      },
+      "manager": {
+        "type": "string",
+        "description": "Person ID who manages this project"
+      },
+      "team": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "List of person IDs who are part of the project team"
+      }
+    },
+    "required": ["id", "name", "status"]
+  },
+  "Technology": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the technology"
+      },
+      "name": {
+        "type": "string",
+        "description": "Name of the technology"
+      },
+      "type": {
+        "type": "string",
+        "enum": ["programming_language", "framework", "cloud_platform", "database", "tool"],
+        "description": "Type of technology"
+      },
+      "usedIn": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "List of project IDs where this technology is used"
+      }
+    },
+    "required": ["id", "name", "type"]
+  },
+  "Location": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the location"
+      },
+      "name": {
+        "type": "string",
+        "description": "Name of the location"
+      },
+      "type": {
+        "type": "string",
+        "enum": ["city", "state", "country", "region"],
+        "description": "Type of location"
+      },
+      "country": {
+        "type": "string",
+        "description": "Country where this location is located"
+      }
+    },
+    "required": ["id", "name", "type"]
+  }
+}

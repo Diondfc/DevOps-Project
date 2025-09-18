@@ -1,0 +1,552 @@
+{
+  "info": {
+    "name": "DDI API Collection",
+    "description": "Postman collection for Drug-Drug Interaction (DDI) API with Neptune and Bedrock integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/health",
+                  "host": ["{{base_url}}"],
+                  "path": ["health"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"status\": \"ok\",\n  \"timestamp\": \"2024-01-01T00:00:00Z\",\n  \"services\": {\n    \"neptune\": \"ok\",\n    \"bedrock\": \"ok\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has status field\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('status');",
+                  "    pm.expect(jsonData.status).to.eql('ok');",
+                  "});",
+                  "",
+                  "pm.test(\"Response has services field\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('services');",
+                  "    pm.expect(jsonData.services).to.have.property('neptune');",
+                  "    pm.expect(jsonData.services).to.have.property('bedrock');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Drug-Drug Interactions",
+      "item": [
+        {
+          "name": "Analyze DDI (POST) - Aspirin + Warfarin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"drugA\": \"Aspirin\",\n  \"drugB\": \"Warfarin\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ddi",
+              "host": ["{{base_url}}"],
+              "path": ["ddi"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"drugA\": \"Aspirin\",\n  \"drugB\": \"Warfarin\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/ddi",
+                  "host": ["{{base_url}}"],
+                  "path": ["ddi"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"drugA\": \"Aspirin\",\n  \"drugB\": \"Warfarin\",\n  \"evidence\": [\n    \"Interaction: http://example.org/interaction/1 | Severity: Moderate | Mechanism: Pharmacokinetic | Evidence: Aspirin may increase the anticoagulant effect of warfarin | Source: Clinical Pharmacology | Confidence: 0.85\"\n  ],\n  \"summary\": \"Moderate interaction between Aspirin and Warfarin due to pharmacokinetic effects. Clinical monitoring recommended.\",\n  \"timestamp\": \"2024-01-01T00:00:00Z\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has required fields\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('drugA');",
+                  "    pm.expect(jsonData).to.have.property('drugB');",
+                  "    pm.expect(jsonData).to.have.property('evidence');",
+                  "    pm.expect(jsonData).to.have.property('summary');",
+                  "    pm.expect(jsonData).to.have.property('timestamp');",
+                  "});",
+                  "",
+                  "pm.test(\"Evidence is an array\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.evidence).to.be.an('array');",
+                  "});",
+                  "",
+                  "pm.test(\"Summary is not empty\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.summary).to.not.be.empty;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Analyze DDI (POST) - Ibuprofen + Metformin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"drugA\": \"Ibuprofen\",\n  \"drugB\": \"Metformin\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ddi",
+              "host": ["{{base_url}}"],
+              "path": ["ddi"]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has required fields\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('drugA');",
+                  "    pm.expect(jsonData).to.have.property('drugB');",
+                  "    pm.expect(jsonData).to.have.property('evidence');",
+                  "    pm.expect(jsonData).to.have.property('summary');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Analyze DDI (POST) - Warfarin + Acetaminophen",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"drugA\": \"Warfarin\",\n  \"drugB\": \"Acetaminophen\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ddi",
+              "host": ["{{base_url}}"],
+              "path": ["ddi"]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has required fields\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('drugA');",
+                  "    pm.expect(jsonData).to.have.property('drugB');",
+                  "    pm.expect(jsonData).to.have.property('evidence');",
+                  "    pm.expect(jsonData).to.have.property('summary');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Analyze DDI (GET) - Aspirin + Warfarin",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/ddi?q={{drug_a}},{{drug_b}}",
+              "host": ["{{base_url}}"],
+              "path": ["ddi"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "{{drug_a}},{{drug_b}}",
+                  "description": "Comma-separated drug names"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has required fields\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('drugA');",
+                  "    pm.expect(jsonData).to.have.property('drugB');",
+                  "    pm.expect(jsonData).to.have.property('evidence');",
+                  "    pm.expect(jsonData).to.have.property('summary');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Analyze DDI (GET) - Ibuprofen + Metformin",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/ddi?q=Ibuprofen,Metformin",
+              "host": ["{{base_url}}"],
+              "path": ["ddi"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Ibuprofen,Metformin"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has required fields\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('drugA');",
+                  "    pm.expect(jsonData).to.have.property('drugB');",
+                  "    pm.expect(jsonData).to.have.property('evidence');",
+                  "    pm.expect(jsonData).to.have.property('summary');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Drug Management",
+      "item": [
+        {
+          "name": "List All Drugs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/drugs",
+              "host": ["{{base_url}}"],
+              "path": ["drugs"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/drugs",
+                  "host": ["{{base_url}}"],
+                  "path": ["drugs"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"drugs\": [\n    {\n      \"id\": \"http://example.org/drug/aspirin\",\n      \"name\": \"Aspirin\"\n    },\n    {\n      \"id\": \"http://example.org/drug/warfarin\",\n      \"name\": \"Warfarin\"\n    },\n    {\n      \"id\": \"http://example.org/drug/ibuprofen\",\n      \"name\": \"Ibuprofen\"\n    },\n    {\n      \"id\": \"http://example.org/drug/acetaminophen\",\n      \"name\": \"Acetaminophen\"\n    },\n    {\n      \"id\": \"http://example.org/drug/metformin\",\n      \"name\": \"Metformin\"\n    },\n    {\n      \"id\": \"http://example.org/drug/digoxin\",\n      \"name\": \"Digoxin\"\n    }\n  ],\n  \"count\": 6,\n  \"timestamp\": \"2024-01-01T00:00:00Z\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has drugs array\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('drugs');",
+                  "    pm.expect(jsonData.drugs).to.be.an('array');",
+                  "});",
+                  "",
+                  "pm.test(\"Response has count field\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('count');",
+                  "    pm.expect(jsonData.count).to.be.a('number');",
+                  "});",
+                  "",
+                  "pm.test(\"Drugs have required fields\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    if (jsonData.drugs.length > 0) {",
+                  "        var drug = jsonData.drugs[0];",
+                  "        pm.expect(drug).to.have.property('id');",
+                  "        pm.expect(drug).to.have.property('name');",
+                  "    }",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Error Handling",
+      "item": [
+        {
+          "name": "DDI Analysis - Missing drugA",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"drugB\": \"Warfarin\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ddi",
+              "host": ["{{base_url}}"],
+              "path": ["ddi"]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has error field\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('error');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "DDI Analysis - Same drug",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"drugA\": \"Aspirin\",\n  \"drugB\": \"Aspirin\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ddi",
+              "host": ["{{base_url}}"],
+              "path": ["ddi"]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has error field\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('error');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "DDI Analysis - Invalid GET query",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/ddi?q=Aspirin",
+              "host": ["{{base_url}}"],
+              "path": ["ddi"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "Aspirin"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has error field\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('error');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "drug_a",
+      "value": "Aspirin",
+      "type": "string"
+    },
+    {
+      "key": "drug_b",
+      "value": "Warfarin",
+      "type": "string"
+    }
+  ]
+}

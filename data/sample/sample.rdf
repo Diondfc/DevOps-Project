@@ -1,0 +1,93 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ex: <http://example.org/> .
+
+# Sample knowledge graph data about people and organizations
+
+# Person entities
+ex:john a foaf:Person ;
+    foaf:name "John Doe" ;
+    foaf:age 35 ;
+    foaf:email "john.doe@example.com" ;
+    foaf:knows ex:jane ;
+    foaf:worksFor ex:acme-corp .
+
+ex:jane a foaf:Person ;
+    foaf:name "Jane Smith" ;
+    foaf:age 28 ;
+    foaf:email "jane.smith@example.com" ;
+    foaf:knows ex:john ;
+    foaf:worksFor ex:tech-startup .
+
+ex:bob a foaf:Person ;
+    foaf:name "Bob Johnson" ;
+    foaf:age 42 ;
+    foaf:email "bob.johnson@example.com" ;
+    foaf:knows ex:jane ;
+    foaf:worksFor ex:acme-corp .
+
+# Organization entities
+ex:acme-corp a foaf:Organization ;
+    foaf:name "ACME Corporation" ;
+    foaf:homepage <http://www.acme-corp.com> ;
+    foaf:member ex:john, ex:bob .
+
+ex:tech-startup a foaf:Organization ;
+    foaf:name "Tech Startup Inc." ;
+    foaf:homepage <http://www.techstartup.com> ;
+    foaf:member ex:jane .
+
+# Project entities
+ex:project-alpha a ex:Project ;
+    ex:name "Project Alpha" ;
+    ex:description "A machine learning project for data analysis" ;
+    ex:status "active" ;
+    ex:manager ex:john ;
+    ex:team ex:jane, ex:bob .
+
+ex:project-beta a ex:Project ;
+    ex:name "Project Beta" ;
+    ex:description "A web application development project" ;
+    ex:status "completed" ;
+    ex:manager ex:jane ;
+    ex:team ex:john .
+
+# Technology entities
+ex:python a ex:Technology ;
+    ex:name "Python" ;
+    ex:type "programming_language" ;
+    ex:usedIn ex:project-alpha, ex:project-beta .
+
+ex:javascript a ex:Technology ;
+    ex:name "JavaScript" ;
+    ex:type "programming_language" ;
+    ex:usedIn ex:project-beta .
+
+ex:aws a ex:Technology ;
+    ex:name "Amazon Web Services" ;
+    ex:type "cloud_platform" ;
+    ex:usedIn ex:project-alpha .
+
+# Skills relationships
+ex:john ex:hasSkill ex:python, ex:aws .
+ex:jane ex:hasSkill ex:python, ex:javascript .
+ex:bob ex:hasSkill ex:python, ex:aws .
+
+# Location entities
+ex:new-york a ex:Location ;
+    ex:name "New York" ;
+    ex:type "city" ;
+    ex:country "USA" .
+
+ex:san-francisco a ex:Location ;
+    ex:name "San Francisco" ;
+    ex:type "city" ;
+    ex:country "USA" .
+
+# Location relationships
+ex:acme-corp ex:locatedIn ex:new-york .
+ex:tech-startup ex:locatedIn ex:san-francisco .
+ex:john ex:livesIn ex:new-york .
+ex:jane ex:livesIn ex:san-francisco .
+ex:bob ex:livesIn ex:new-york .

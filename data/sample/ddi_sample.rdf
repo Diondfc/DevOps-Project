@@ -1,0 +1,67 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ddi: <http://example.org/ddi#> .
+@prefix drug: <http://example.org/drug#> .
+@prefix interaction: <http://example.org/interaction#> .
+
+# Drug entities
+drug:aspirin a drug:Drug ;
+    rdfs:label "Aspirin" ;
+    drug:genericName "acetylsalicylic acid" ;
+    drug:class "NSAID" .
+
+drug:warfarin a drug:Drug ;
+    rdfs:label "Warfarin" ;
+    drug:genericName "warfarin sodium" ;
+    drug:class "anticoagulant" .
+
+drug:ibuprofen a drug:Drug ;
+    rdfs:label "Ibuprofen" ;
+    drug:genericName "ibuprofen" ;
+    drug:class "NSAID" .
+
+drug:acetaminophen a drug:Drug ;
+    rdfs:label "Acetaminophen" ;
+    drug:genericName "paracetamol" ;
+    drug:class "analgesic" .
+
+# Drug-Drug Interactions
+interaction:aspirin_warfarin a ddi:DrugDrugInteraction ;
+    ddi:involvesDrug drug:aspirin ;
+    ddi:involvesDrug drug:warfarin ;
+    ddi:severity "Moderate" ;
+    ddi:mechanism "Pharmacokinetic" ;
+    ddi:evidence "Aspirin may increase the anticoagulant effect of warfarin by displacing it from plasma proteins" ;
+    ddi:source "Clinical Pharmacology" ;
+    ddi:confidence "0.85" ;
+    ddi:clinicalSignificance "Monitor INR closely" .
+
+interaction:aspirin_ibuprofen a ddi:DrugDrugInteraction ;
+    ddi:involvesDrug drug:aspirin ;
+    ddi:involvesDrug drug:ibuprofen ;
+    ddi:severity "Mild" ;
+    ddi:mechanism "Pharmacodynamic" ;
+    ddi:evidence "Concurrent use may increase risk of gastrointestinal bleeding" ;
+    ddi:source "Drug Interactions Database" ;
+    ddi:confidence "0.75" ;
+    ddi:clinicalSignificance "Use with caution" .
+
+interaction:warfarin_acetaminophen a ddi:DrugDrugInteraction ;
+    ddi:involvesDrug drug:warfarin ;
+    ddi:involvesDrug drug:acetaminophen ;
+    ddi:severity "Moderate" ;
+    ddi:mechanism "Pharmacokinetic" ;
+    ddi:evidence "Acetaminophen may enhance the anticoagulant effect of warfarin" ;
+    ddi:source "Case Reports" ;
+    ddi:confidence "0.70" ;
+    ddi:clinicalSignificance "Monitor INR" .
+
+interaction:ibuprofen_acetaminophen a ddi:DrugDrugInteraction ;
+    ddi:involvesDrug drug:ibuprofen ;
+    ddi:involvesDrug drug:acetaminophen ;
+    ddi:severity "Mild" ;
+    ddi:mechanism "Pharmacodynamic" ;
+    ddi:evidence "Concurrent use may increase risk of nephrotoxicity" ;
+    ddi:source "Clinical Study" ;
+    ddi:confidence "0.65" ;
+    ddi:clinicalSignificance "Monitor renal function" .

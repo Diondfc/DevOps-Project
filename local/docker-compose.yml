@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  # Mock SPARQL endpoint for graph database
+  sparql-endpoint:
+    build:
+      context: ./sparql-mock
+      dockerfile: Dockerfile
+    container_name: sparql-endpoint
+    ports:
+      - "8182:8182"
+    networks:
+      - knowledge-graph-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8182/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # DDI API service
+  api:
+    build:
+      context: ../services/api
+      dockerfile: Dockerfile
+    container_name: ddi-api
+    ports:
+      - "8080:8080"
+    environment:
+      - NEPTUNE_ENDPOINT=http://sparql-endpoint:8182/sparql
+      - BEDROCK_ENDPOINT=http://bedrock-mock:8090
+      - AWS_REGION=us-east-1
+      - FLASK_ENV=development
+      - FLASK_DEBUG=True
+      - FLASK_PORT=8080
+      - LOG_LEVEL=INFO
+    volumes:
+      - ../services/api:/app
+      - ../data:/app/data
+    depends_on:
+      sparql-endpoint:
+        condition: service_healthy
+      bedrock-mock:
+        condition: service_started
+    networks:
+      - knowledge-graph-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # Bedrock Mock service
+  bedrock-mock:
+    build:
+      context: ./bedrock-mock
+      dockerfile: Dockerfile
+    container_name: bedrock-mock
+    ports:
+      - "8090:8090"
+    networks:
+      - knowledge-graph-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8090/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+# No volumes needed for mock services
+
+networks:
+  knowledge-graph-network:
+    driver: bridge

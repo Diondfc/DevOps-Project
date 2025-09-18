@@ -1,0 +1,86 @@
+{
+  "id": "ddi-api-local-env",
+  "name": "DDI API - Local",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "default",
+      "enabled": true,
+      "description": "Base URL for DDI API"
+    },
+    {
+      "key": "neptune_endpoint",
+      "value": "http://localhost:8182",
+      "type": "default",
+      "enabled": true,
+      "description": "Neptune Local endpoint"
+    },
+    {
+      "key": "bedrock_endpoint",
+      "value": "http://localhost:8090",
+      "type": "default",
+      "enabled": true,
+      "description": "Bedrock Mock endpoint"
+    },
+    {
+      "key": "drug_a",
+      "value": "Aspirin",
+      "type": "default",
+      "enabled": true,
+      "description": "First drug for DDI analysis"
+    },
+    {
+      "key": "drug_b",
+      "value": "Warfarin",
+      "type": "default",
+      "enabled": true,
+      "description": "Second drug for DDI analysis"
+    },
+    {
+      "key": "test_drug_1",
+      "value": "Ibuprofen",
+      "type": "default",
+      "enabled": true,
+      "description": "Test drug 1"
+    },
+    {
+      "key": "test_drug_2",
+      "value": "Metformin",
+      "type": "default",
+      "enabled": true,
+      "description": "Test drug 2"
+    },
+    {
+      "key": "test_drug_3",
+      "value": "Acetaminophen",
+      "type": "default",
+      "enabled": true,
+      "description": "Test drug 3"
+    },
+    {
+      "key": "test_drug_4",
+      "value": "Digoxin",
+      "type": "default",
+      "enabled": true,
+      "description": "Test drug 4"
+    },
+    {
+      "key": "api_version",
+      "value": "v1",
+      "type": "default",
+      "enabled": true,
+      "description": "API version"
+    },
+    {
+      "key": "timeout",
+      "value": "10000",
+      "type": "default",
+      "enabled": true,
+      "description": "Request timeout in milliseconds"
+    }
+  ],
+  "_postman_variable_scope": "environment",
+  "_postman_exported_at": "2024-01-01T00:00:00.000Z",
+  "_postman_exported_using": "Postman/10.0.0"
+}

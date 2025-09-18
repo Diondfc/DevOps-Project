@@ -1,0 +1,244 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix ddi: <http://example.org/ddi#> .
+@prefix drug: <http://example.org/drug#> .
+@prefix interaction: <http://example.org/interaction#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Drug entities
+drug:aspirin a drug:Drug ;
+    rdfs:label "Aspirin" ;
+    drug:genericName "acetylsalicylic acid" ;
+    drug:brandNames ("Bayer" "Bufferin" "Ecotrin") ;
+    drug:class "NSAID" ;
+    drug:mechanism "COX inhibitor" ;
+    drug:indication "pain relief, anti-inflammatory, cardiovascular protection" .
+
+drug:warfarin a drug:Drug ;
+    rdfs:label "Warfarin" ;
+    drug:genericName "warfarin sodium" ;
+    drug:brandNames ("Coumadin" "Jantoven") ;
+    drug:class "anticoagulant" ;
+    drug:mechanism "vitamin K antagonist" ;
+    drug:indication "anticoagulation, stroke prevention" .
+
+drug:ibuprofen a drug:Drug ;
+    rdfs:label "Ibuprofen" ;
+    drug:genericName "ibuprofen" ;
+    drug:brandNames ("Advil" "Motrin" "Nurofen") ;
+    drug:class "NSAID" ;
+    drug:mechanism "COX inhibitor" ;
+    drug:indication "pain relief, anti-inflammatory, fever reduction" .
+
+drug:acetaminophen a drug:Drug ;
+    rdfs:label "Acetaminophen" ;
+    drug:genericName "paracetamol" ;
+    drug:brandNames ("Tylenol" "Panadol") ;
+    drug:class "analgesic" ;
+    drug:mechanism "COX-3 inhibitor" ;
+    drug:indication "pain relief, fever reduction" .
+
+drug:metformin a drug:Drug ;
+    rdfs:label "Metformin" ;
+    drug:genericName "metformin hydrochloride" ;
+    drug:brandNames ("Glucophage" "Fortamet") ;
+    drug:class "antidiabetic" ;
+    drug:mechanism "AMPK activator" ;
+    drug:indication "type 2 diabetes management" .
+
+drug:digoxin a drug:Drug ;
+    rdfs:label "Digoxin" ;
+    drug:genericName "digoxin" ;
+    drug:brandNames ("Lanoxin" "Digitek") ;
+    drug:class "cardiac glycoside" ;
+    drug:mechanism "Na+/K+ ATPase inhibitor" ;
+    drug:indication "heart failure, atrial fibrillation" .
+
+# Drug-Drug Interactions with Provenance
+interaction:aspirin_warfarin a ddi:DrugDrugInteraction ;
+    ddi:involvesDrug drug:aspirin ;
+    ddi:involvesDrug drug:warfarin ;
+    ddi:severity "Moderate" ;
+    ddi:mechanism "Pharmacokinetic" ;
+    ddi:evidence "Aspirin may increase the anticoagulant effect of warfarin by displacing it from plasma proteins, potentially increasing bleeding risk" ;
+    ddi:clinicalSignificance "Monitor INR closely, consider dose adjustment" ;
+    ddi:confidence 0.85 ;
+    ddi:onset "Delayed" ;
+    ddi:reversibility "Reversible" ;
+    prov:wasGeneratedBy interaction:study_aspirin_warfarin_2023 ;
+    prov:generatedAtTime "2023-03-15T00:00:00Z"^^xsd:dateTime .
+
+interaction:aspirin_ibuprofen a ddi:DrugDrugInteraction ;
+    ddi:involvesDrug drug:aspirin ;
+    ddi:involvesDrug drug:ibuprofen ;
+    ddi:severity "Mild" ;
+    ddi:mechanism "Pharmacodynamic" ;
+    ddi:evidence "Concurrent use may increase risk of gastrointestinal bleeding due to additive COX inhibition" ;
+    ddi:clinicalSignificance "Use with caution, monitor for GI symptoms" ;
+    ddi:confidence 0.75 ;
+    ddi:onset "Immediate" ;
+    ddi:reversibility "Reversible" ;
+    prov:wasGeneratedBy interaction:study_aspirin_ibuprofen_2022 ;
+    prov:generatedAtTime "2022-11-20T00:00:00Z"^^xsd:dateTime .
+
+interaction:warfarin_acetaminophen a ddi:DrugDrugInteraction ;
+    ddi:involvesDrug drug:warfarin ;
+    ddi:involvesDrug drug:acetaminophen ;
+    ddi:severity "Moderate" ;
+    ddi:mechanism "Pharmacokinetic" ;
+    ddi:evidence "Acetaminophen may enhance the anticoagulant effect of warfarin, particularly at high doses (>2g/day)" ;
+    ddi:clinicalSignificance "Monitor INR, consider acetaminophen dose reduction" ;
+    ddi:confidence 0.70 ;
+    ddi:onset "Delayed" ;
+    ddi:reversibility "Reversible" ;
+    prov:wasGeneratedBy interaction:study_warfarin_acetaminophen_2023 ;
+    prov:generatedAtTime "2023-01-10T00:00:00Z"^^xsd:dateTime .
+
+interaction:ibuprofen_metformin a ddi:DrugDrugInteraction ;
+    ddi:involvesDrug drug:ibuprofen ;
+    ddi:involvesDrug drug:metformin ;
+    ddi:severity "Mild" ;
+    ddi:mechanism "Pharmacokinetic" ;
+    ddi:evidence "Ibuprofen may slightly increase metformin plasma concentrations through renal clearance competition" ;
+    ddi:clinicalSignificance "Monitor blood glucose levels, consider dose adjustment" ;
+    ddi:confidence 0.60 ;
+    ddi:onset "Delayed" ;
+    ddi:reversibility "Reversible" ;
+    prov:wasGeneratedBy interaction:study_ibuprofen_metformin_2022 ;
+    prov:generatedAtTime "2022-08-05T00:00:00Z"^^xsd:dateTime .
+
+interaction:warfarin_digoxin a ddi:DrugDrugInteraction ;
+    ddi:involvesDrug drug:warfarin ;
+    ddi:involvesDrug drug:digoxin ;
+    ddi:severity "Mild" ;
+    ddi:mechanism "Pharmacokinetic" ;
+    ddi:evidence "Warfarin may increase digoxin plasma concentrations through protein binding displacement" ;
+    ddi:clinicalSignificance "Monitor digoxin levels and signs of toxicity" ;
+    ddi:confidence 0.65 ;
+    ddi:onset "Delayed" ;
+    ddi:reversibility "Reversible" ;
+    prov:wasGeneratedBy interaction:study_warfarin_digoxin_2023 ;
+    prov:generatedAtTime "2023-05-12T00:00:00Z"^^xsd:dateTime .
+
+interaction:aspirin_metformin a ddi:DrugDrugInteraction ;
+    ddi:involvesDrug drug:aspirin ;
+    ddi:involvesDrug drug:metformin ;
+    ddi:severity "Mild" ;
+    ddi:mechanism "Pharmacodynamic" ;
+    ddi:evidence "Aspirin may enhance the hypoglycemic effect of metformin in some patients" ;
+    ddi:clinicalSignificance "Monitor blood glucose levels, especially in elderly patients" ;
+    ddi:confidence 0.55 ;
+    ddi:onset "Variable" ;
+    ddi:reversibility "Reversible" ;
+    prov:wasGeneratedBy interaction:study_aspirin_metformin_2022 ;
+    prov:generatedAtTime "2022-12-03T00:00:00Z"^^xsd:dateTime .
+
+# Provenance - Studies and Sources
+interaction:study_aspirin_warfarin_2023 a prov:Activity ;
+    rdfs:label "Aspirin-Warfarin Interaction Study 2023" ;
+    prov:wasAssociatedWith interaction:researcher_john_smith ;
+    prov:used interaction:database_clinical_pharmacology ;
+    prov:startedAtTime "2023-01-01T00:00:00Z"^^xsd:dateTime ;
+    prov:endedAtTime "2023-03-15T00:00:00Z"^^xsd:dateTime .
+
+interaction:study_aspirin_ibuprofen_2022 a prov:Activity ;
+    rdfs:label "NSAID Interaction Analysis 2022" ;
+    prov:wasAssociatedWith interaction:researcher_sarah_jones ;
+    prov:used interaction:database_drug_interactions ;
+    prov:startedAtTime "2022-09-01T00:00:00Z"^^xsd:dateTime ;
+    prov:endedAtTime "2022-11-20T00:00:00Z"^^xsd:dateTime .
+
+interaction:study_warfarin_acetaminophen_2023 a prov:Activity ;
+    rdfs:label "Warfarin-Acetaminophen Safety Study 2023" ;
+    prov:wasAssociatedWith interaction:researcher_michael_brown ;
+    prov:used interaction:database_case_reports ;
+    prov:startedAtTime "2022-12-01T00:00:00Z"^^xsd:dateTime ;
+    prov:endedAtTime "2023-01-10T00:00:00Z"^^xsd:dateTime .
+
+interaction:study_ibuprofen_metformin_2022 a prov:Activity ;
+    rdfs:label "Diabetes Drug Interaction Study 2022" ;
+    prov:wasAssociatedWith interaction:researcher_emily_davis ;
+    prov:used interaction:database_pharmacokinetics ;
+    prov:startedAtTime "2022-06-01T00:00:00Z"^^xsd:dateTime ;
+    prov:endedAtTime "2022-08-05T00:00:00Z"^^xsd:dateTime .
+
+interaction:study_warfarin_digoxin_2023 a prov:Activity ;
+    rdfs:label "Cardiac Drug Interaction Analysis 2023" ;
+    prov:wasAssociatedWith interaction:researcher_david_wilson ;
+    prov:used interaction:database_clinical_trials ;
+    prov:startedAtTime "2023-03-01T00:00:00Z"^^xsd:dateTime ;
+    prov:endedAtTime "2023-05-12T00:00:00Z"^^xsd:dateTime .
+
+interaction:study_aspirin_metformin_2022 a prov:Activity ;
+    rdfs:label "Cardiovascular-Diabetes Interaction Study 2022" ;
+    prov:wasAssociatedWith interaction:researcher_lisa_garcia ;
+    prov:used interaction:database_observational_studies ;
+    prov:startedAtTime "2022-10-01T00:00:00Z"^^xsd:dateTime ;
+    prov:endedAtTime "2022-12-03T00:00:00Z"^^xsd:dateTime .
+
+# Researchers
+interaction:researcher_john_smith a prov:Agent ;
+    rdfs:label "Dr. John Smith" ;
+    prov:actedOnBehalfOf interaction:institution_pharma_research .
+
+interaction:researcher_sarah_jones a prov:Agent ;
+    rdfs:label "Dr. Sarah Jones" ;
+    prov:actedOnBehalfOf interaction:institution_clinical_pharma .
+
+interaction:researcher_michael_brown a prov:Agent ;
+    rdfs:label "Dr. Michael Brown" ;
+    prov:actedOnBehalfOf interaction:institution_drug_safety .
+
+interaction:researcher_emily_davis a prov:Agent ;
+    rdfs:label "Dr. Emily Davis" ;
+    prov:actedOnBehalfOf interaction:institution_diabetes_center .
+
+interaction:researcher_david_wilson a prov:Agent ;
+    rdfs:label "Dr. David Wilson" ;
+    prov:actedOnBehalfOf interaction:institution_cardiology_research .
+
+interaction:researcher_lisa_garcia a prov:Agent ;
+    rdfs:label "Dr. Lisa Garcia" ;
+    prov:actedOnBehalfOf interaction:institution_pharma_research .
+
+# Institutions
+interaction:institution_pharma_research a prov:Organization ;
+    rdfs:label "Pharmaceutical Research Institute" .
+
+interaction:institution_clinical_pharma a prov:Organization ;
+    rdfs:label "Clinical Pharmacology Center" .
+
+interaction:institution_drug_safety a prov:Organization ;
+    rdfs:label "Drug Safety Monitoring Agency" .
+
+interaction:institution_diabetes_center a prov:Organization ;
+    rdfs:label "Diabetes Research Center" .
+
+interaction:institution_cardiology_research a prov:Organization ;
+    rdfs:label "Cardiology Research Institute" .
+
+# Data Sources
+interaction:database_clinical_pharmacology a prov:Entity ;
+    rdfs:label "Clinical Pharmacology Database" ;
+    prov:wasAttributedTo interaction:institution_pharma_research .
+
+interaction:database_drug_interactions a prov:Entity ;
+    rdfs:label "Drug Interactions Database" ;
+    prov:wasAttributedTo interaction:institution_clinical_pharma .
+
+interaction:database_case_reports a prov:Entity ;
+    rdfs:label "Case Reports Database" ;
+    prov:wasAttributedTo interaction:institution_drug_safety .
+
+interaction:database_pharmacokinetics a prov:Entity ;
+    rdfs:label "Pharmacokinetics Database" ;
+    prov:wasAttributedTo interaction:institution_diabetes_center .
+
+interaction:database_clinical_trials a prov:Entity ;
+    rdfs:label "Clinical Trials Database" ;
+    prov:wasAttributedTo interaction:institution_cardiology_research .
+
+interaction:database_observational_studies a prov:Entity ;
+    rdfs:label "Observational Studies Database" ;
+    prov:wasAttributedTo interaction:institution_pharma_research .
