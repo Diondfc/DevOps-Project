@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AWS Knowledge Graph API with Bedrock Summarization
 
 A comprehensive architecture for building a knowledge graph API using AWS services including VPC, EC2, Amazon Neptune, S3, and Bedrock for AI-powered summarization.
@@ -140,3 +141,6 @@ The system follows this request flow:
 ## License
 
 MIT License - see LICENSE file for details
+=======
+# DevOps-Project
+>>>>>>> 46448eb027551de096b6219127b2aaf3216aa604
