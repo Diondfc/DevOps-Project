@@ -1,49 +1,47 @@
-# Variables for AWS Knowledge Graph API Infrastructure
+variable "project_name" {
+  description = "Name of the project"
+  type        = string
+  default     = "ddi"
+}
 
 variable "aws_region" {
-  description = "AWS region"
+  description = "AWS region for resources"
   type        = string
   default     = "us-east-1"
 }
 
-variable "project_name" {
-  description = "Name of the project"
-  type        = string
-  default     = "knowledge-graph-api"
+variable "enable_neptune" {
+  description = "Enable Neptune cluster creation"
+  type        = bool
+  default     = false
 }
 
-variable "environment" {
-  description = "Environment name"
-  type        = string
-  default     = "dev"
-}
-
-variable "vpc_cidr" {
-  description = "CIDR block for VPC"
-  type        = string
-  default     = "10.0.0.0/16"
-}
-
-variable "enable_route53" {
-  description = "Enable Route53 DNS management"
+variable "create_route53_zone" {
+  description = "Create Route53 hosted zone"
   type        = bool
   default     = false
 }
 
 variable "domain_name" {
-  description = "Domain name for Route53 (if enabled)"
+  description = "Domain name for Route53 zone"
   type        = string
-  default     = ""
+  default     = null
 }
 
-variable "instance_type" {
-  description = "EC2 instance type"
+variable "environment" {
+  description = "Environment name"
   type        = string
-  default     = "t3.medium"
+  default     = "sandbox"
 }
 
-variable "neptune_instance_class" {
-  description = "Neptune instance class"
+variable "api_image" {
+  description = "Docker image for API container"
   type        = string
-  default     = "db.t3.medium"
+  default     = "nginx:alpine"
+}
+
+variable "api_port" {
+  description = "Port for API container"
+  type        = number
+  default     = 8080
 }

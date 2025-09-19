@@ -1,5 +1,3 @@
-# VPC Module Variables
-
 variable "project_name" {
   description = "Name of the project"
   type        = string
@@ -15,13 +13,18 @@ variable "vpc_cidr" {
   type        = string
 }
 
-variable "azs" {
-  description = "List of availability zones"
-  type        = list(string)
+variable "public_cidr" {
+  description = "CIDR block for public subnet"
+  type        = string
 }
 
-variable "tags" {
-  description = "A map of tags to assign to the resource"
-  type        = map(string)
-  default     = {}
+variable "private_cidr" {
+  description = "CIDR block for private subnet"
+  type        = string
+}
+
+variable "api_port" {
+  description = "Port for API container"
+  type        = number
+  default     = 8080
 }

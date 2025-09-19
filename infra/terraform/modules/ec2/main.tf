@@ -1,6 +1,3 @@
-# EC2 Module
-# Creates EC2 instance for Flask API
-
 # Data source for latest Amazon Linux 2 AMI
 data "aws_ami" "amazon_linux" {
   most_recent = true
@@ -17,43 +14,50 @@ data "aws_ami" "amazon_linux" {
   }
 }
 
-# User data script for EC2 initialization
-data "template_file" "user_data" {
-  template = file("${path.module}/user_data.sh")
-  vars = {
-    neptune_endpoint = var.neptune_endpoint
-    s3_bucket_name   = var.s3_bucket_name
-    aws_region       = var.aws_region
+# Key Pair for EC2 instance
+resource "aws_key_pair" "ddi_key" {
+  key_name   = "${var.project_name}-${var.environment}-key"
+  public_key = file("${path.module}/ddi-key.pub")
+
+  tags = {
+    Name = "${var.project_name}-${var.environment}-key"
   }
 }
 
 # EC2 Instance
-resource "aws_instance" "api" {
+resource "aws_instance" "api_server" {
   ami                    = data.aws_ami.amazon_linux.id
-  instance_type          = var.instance_type
-  subnet_id              = var.public_subnet_id
-  vpc_security_group_ids = var.security_group_ids
-  iam_instance_profile   = var.iam_instance_profile
+  instance_type          = "t3.small"
+  subnet_id              = var.subnet_id
+  vpc_security_group_ids = [var.security_group_id]
+  iam_instance_profile   = var.iam_instance_profile_name
 
-  user_data = data.template_file.user_data.rendered
-
-  root_block_device {
-    volume_type = "gp3"
-    volume_size = 20
-    encrypted   = true
-  }
-
-  tags = merge(var.tags, {
-    Name = "${var.project_name}-${var.environment}-api"
+  user_data = templatefile("${path.module}/user_data.sh", {
+    api_image = var.api_image
+    api_port  = var.api_port
   })
+
+  tags = {
+    Name = "${var.project_name}-${var.environment}-api-server"
+  }
 }
 
 # Elastic IP for EC2 instance
-resource "aws_eip" "api" {
-  instance = aws_instance.api.id
+resource "aws_eip" "api_server" {
+  instance = aws_instance.api_server.id
   domain   = "vpc"
 
-  tags = merge(var.tags, {
+  tags = {
     Name = "${var.project_name}-${var.environment}-api-eip"
-  })
+  }
+}
+
+# CloudWatch Log Group for EC2 logs
+resource "aws_cloudwatch_log_group" "api_logs" {
+  name              = "/aws/ec2/${var.project_name}-${var.environment}-api"
+  retention_in_days = 7
+
+  tags = {
+    Name = "${var.project_name}-${var.environment}-api-logs"
+  }
 }

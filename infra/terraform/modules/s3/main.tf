@@ -54,6 +54,10 @@ resource "aws_s3_bucket_lifecycle_configuration" "main" {
     id     = "data_lifecycle"
     status = "Enabled"
 
+    filter {
+      prefix = ""
+    }
+
     expiration {
       days = 365
     }
@@ -62,9 +66,7 @@ resource "aws_s3_bucket_lifecycle_configuration" "main" {
       noncurrent_days = 30
     }
   }
-}
-
-# S3 Bucket Notification for Lambda (if needed)
+} # S3 Bucket Notification for Lambda (if needed)
 resource "aws_s3_bucket_notification" "main" {
   bucket = aws_s3_bucket.main.id
 
@@ -75,3 +77,5 @@ resource "aws_s3_bucket_notification" "main" {
   #   filter_prefix       = "uploads/"
   # }
 }
+
+

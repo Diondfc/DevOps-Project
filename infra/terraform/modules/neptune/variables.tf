@@ -1,5 +1,3 @@
-# Neptune Module Variables
-
 variable "project_name" {
   description = "Name of the project"
   type        = string
@@ -15,14 +13,14 @@ variable "vpc_id" {
   type        = string
 }
 
-variable "private_subnet_ids" {
-  description = "List of private subnet IDs"
+variable "subnet_ids" {
+  description = "List of subnet IDs for Neptune"
   type        = list(string)
 }
 
-variable "security_group_ids" {
-  description = "List of security group IDs"
-  type        = list(string)
+variable "security_group_id" {
+  description = "ID of the security group"
+  type        = string
 }
 
 variable "instance_class" {
@@ -31,8 +29,8 @@ variable "instance_class" {
   default     = "db.t3.medium"
 }
 
-variable "tags" {
-  description = "A map of tags to assign to the resource"
-  type        = map(string)
-  default     = {}
+variable "backup_retention_period" {
+  description = "Number of days to retain backups"
+  type        = number
+  default     = 7
 }

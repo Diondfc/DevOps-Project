@@ -1,31 +1,29 @@
-# IAM Module Outputs
-
-output "ec2_role_name" {
-  description = "Name of the EC2 IAM role"
-  value       = aws_iam_role.ec2_role.name
-}
-
-output "ec2_role_arn" {
-  description = "ARN of the EC2 IAM role"
-  value       = aws_iam_role.ec2_role.arn
-}
-
 output "ec2_instance_profile_name" {
   description = "Name of the EC2 instance profile"
-  value       = aws_iam_instance_profile.ec2_profile.name
+  value       = aws_iam_instance_profile.ec2_instance_profile.name
 }
 
 output "ec2_instance_profile_arn" {
   description = "ARN of the EC2 instance profile"
-  value       = aws_iam_instance_profile.ec2_profile.arn
+  value       = aws_iam_instance_profile.ec2_instance_profile.arn
 }
 
-output "neptune_role_name" {
-  description = "Name of the Neptune IAM role"
-  value       = aws_iam_role.neptune_role.name
+output "ec2_role_name" {
+  description = "Name of the EC2 IAM role"
+  value       = aws_iam_role.ec2_instance_role.name
 }
 
-output "neptune_role_arn" {
-  description = "ARN of the Neptune IAM role"
-  value       = aws_iam_role.neptune_role.arn
+output "ec2_role_arn" {
+  description = "ARN of the EC2 IAM role"
+  value       = aws_iam_role.ec2_instance_role.arn
+}
+
+output "neptune_bulk_loader_role_name" {
+  description = "Name of the Neptune bulk loader IAM role"
+  value       = aws_iam_role.neptune_bulk_loader_role.name
+}
+
+output "neptune_bulk_loader_role_arn" {
+  description = "ARN of the Neptune bulk loader IAM role"
+  value       = aws_iam_role.neptune_bulk_loader_role.arn
 }

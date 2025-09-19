@@ -1,8 +1,5 @@
-# IAM Module
-# Creates IAM roles and policies for the application
-
-# IAM Role for EC2
-resource "aws_iam_role" "ec2_role" {
+# IAM Role for EC2 Instance
+resource "aws_iam_role" "ec2_instance_role" {
   name = "${var.project_name}-${var.environment}-ec2-role"
 
   assume_role_policy = jsonencode({
@@ -18,15 +15,15 @@ resource "aws_iam_role" "ec2_role" {
     ]
   })
 
-  tags = merge(var.tags, {
+  tags = {
     Name = "${var.project_name}-${var.environment}-ec2-role"
-  })
+  }
 }
 
-# IAM Policy for EC2
-resource "aws_iam_policy" "ec2_policy" {
-  name        = "${var.project_name}-${var.environment}-ec2-policy"
-  description = "Policy for EC2 instance to access Neptune, S3, and Bedrock"
+# IAM Policy for EC2 Instance
+resource "aws_iam_role_policy" "ec2_instance_policy" {
+  name = "${var.project_name}-${var.environment}-ec2-policy"
+  role = aws_iam_role.ec2_instance_role.id
 
   policy = jsonencode({
     Version = "2012-10-17"
@@ -34,10 +31,20 @@ resource "aws_iam_policy" "ec2_policy" {
       {
         Effect = "Allow"
         Action = [
-          "neptune-db:connect",
-          "neptune-db:ReadDataViaQuery",
-          "neptune-db:WriteDataViaQuery",
-          "neptune-db:DeleteDataViaQuery"
+          "ssm:GetParameter",
+          "ssm:GetParameters",
+          "ssm:GetParametersByPath",
+          "ssm:DescribeParameters"
+        ]
+        Resource = "*"
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "logs:CreateLogGroup",
+          "logs:CreateLogStream",
+          "logs:PutLogEvents",
+          "logs:DescribeLogStreams"
         ]
         Resource = "*"
       },
@@ -50,60 +57,45 @@ resource "aws_iam_policy" "ec2_policy" {
           "s3:ListBucket"
         ]
         Resource = [
-          "arn:aws:s3:::${var.project_name}-${var.environment}-data-*",
-          "arn:aws:s3:::${var.project_name}-${var.environment}-data-*/*"
+          "arn:aws:s3:::${var.project_name}-ingest-*",
+          "arn:aws:s3:::${var.project_name}-ingest-*/*"
         ]
-      },
-      {
-        Effect = "Allow"
-        Action = [
-          "bedrock:InvokeModel",
-          "bedrock:InvokeModelWithResponseStream"
-        ]
-        Resource = "*"
-      },
-      {
-        Effect = "Allow"
-        Action = [
-          "logs:CreateLogGroup",
-          "logs:CreateLogStream",
-          "logs:PutLogEvents"
-        ]
-        Resource = "*"
       }
+      # Neptune and Bedrock permissions commented out for now
+      # {
+      #   Effect = "Allow"
+      #   Action = [
+      #     "neptune-db:connect",
+      #     "neptune-db:ReadDataViaQuery",
+      #     "neptune-db:WriteDataViaQuery"
+      #   ]
+      #   Resource = "*"
+      # },
+      # {
+      #   Effect = "Allow"
+      #   Action = [
+      #     "bedrock:InvokeModel",
+      #     "bedrock:InvokeModelWithResponseStream"
+      #   ]
+      #   Resource = "*"
+      # }
     ]
   })
-
-  tags = merge(var.tags, {
-    Name = "${var.project_name}-${var.environment}-ec2-policy"
-  })
-}
-
-# Attach policy to EC2 role
-resource "aws_iam_role_policy_attachment" "ec2_policy_attachment" {
-  role       = aws_iam_role.ec2_role.name
-  policy_arn = aws_iam_policy.ec2_policy.arn
-}
-
-# Attach AWS managed policy for EC2
-resource "aws_iam_role_policy_attachment" "ec2_ssm_policy_attachment" {
-  role       = aws_iam_role.ec2_role.name
-  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
 }
 
 # IAM Instance Profile for EC2
-resource "aws_iam_instance_profile" "ec2_profile" {
+resource "aws_iam_instance_profile" "ec2_instance_profile" {
   name = "${var.project_name}-${var.environment}-ec2-profile"
-  role = aws_iam_role.ec2_role.name
+  role = aws_iam_role.ec2_instance_role.name
 
-  tags = merge(var.tags, {
+  tags = {
     Name = "${var.project_name}-${var.environment}-ec2-profile"
-  })
+  }
 }
 
-# IAM Role for Neptune (if needed for cross-account access)
-resource "aws_iam_role" "neptune_role" {
-  name = "${var.project_name}-${var.environment}-neptune-role"
+# IAM Role for Neptune Bulk Loader (scaffold)
+resource "aws_iam_role" "neptune_bulk_loader_role" {
+  name = "${var.project_name}-${var.environment}-neptune-bulk-loader-role"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -118,7 +110,30 @@ resource "aws_iam_role" "neptune_role" {
     ]
   })
 
-  tags = merge(var.tags, {
-    Name = "${var.project_name}-${var.environment}-neptune-role"
+  tags = {
+    Name = "${var.project_name}-${var.environment}-neptune-bulk-loader-role"
+  }
+}
+
+# IAM Policy for Neptune Bulk Loader (scaffold)
+resource "aws_iam_role_policy" "neptune_bulk_loader_policy" {
+  name = "${var.project_name}-${var.environment}-neptune-bulk-loader-policy"
+  role = aws_iam_role.neptune_bulk_loader_role.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect = "Allow"
+        Action = [
+          "s3:GetObject",
+          "s3:ListBucket"
+        ]
+        Resource = [
+          "arn:aws:s3:::${var.project_name}-ingest-*",
+          "arn:aws:s3:::${var.project_name}-ingest-*/*"
+        ]
+      }
+    ]
   })
 }
